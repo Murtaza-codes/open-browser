@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Open Browser permission</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; padding: 20px 22px; color: #111827; background: #fff; }
+  h1 { font-size: 16px; margin: 0 0 6px; }
+  .host { font-weight: 700; word-break: break-all; }
+  p { margin: 8px 0; line-height: 1.45; }
+  .muted { color: #6b7280; font-size: 12.5px; }
+  .buttons { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  button { font: 600 13px system-ui, sans-serif; padding: 8px 14px; border-radius: 8px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; }
+  button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+  button.deny { color: #b91c1c; }
+</style>
+</head>
+<body>
+  <h1>Allow the agent on this site?</h1>
+  <p><span id="session">An OpenCode session</span> wants to use <span class="host" id="host">this site</span> in Chrome.</p>
+  <p class="muted">It can read the page and click and type there, with your signed-in account. Only allow sites you trust it with.</p>
+  <div class="buttons">
+    <button class="primary" id="once">Allow for this session</button>
+    <button id="always">Always allow</button>
+    <button class="deny" id="deny">Deny</button>
+  </div>
+  <script src="approve.js"></script>
+</body>
+</html>

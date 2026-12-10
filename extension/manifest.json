@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Open Browser",
+  "version": "0.2.0",
+  "description": "Lets OpenCode and OpenWork use this browser through a local MCP server.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1g5Wi98MHa2VKkwFUutzsLwH7T6fWn0M8Hq7AdanKTy5vsZCT/rAsZcNBnwS0gVqGI2WJp2Gud1ErMLLK05beaGgYzyyXzo3oee5mBr2G0EgQ0flT7aapZEgcGBgXsZBom9dmcxbJBGnxNatvcjteEy3TA06BvrKJaKFlDQCi+6CfsmMiGnAfsb1fsqelEbnhfuW1oAvWIxWHiXP5dcOwgZiu/MVesCzcT8Ntp8MAVlHbx7ZlLRbcK9SM/2/gIpcddUdw7CqPX3YUORul4MJhCWfdfobKIwecHM5EfqLn3FFiJvJRC1ecO7Yr5JSodFEW93AnFmgPqsc/6pvKHJgIQIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "storage",
+    "alarms",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Browser",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

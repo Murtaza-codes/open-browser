@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui, sans-serif; margin: 0; padding: 14px 16px; width: 300px; color: #111827; }
+  h1 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; margin: 14px 0 6px; }
+  .status { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; flex: none; }
+  .on .dot { background: #1a7f37; }
+  .muted { color: #6b7280; font-size: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 110px; overflow: auto; }
+  li { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid #f3f4f6; }
+  li button { border: 0; background: none; color: #9ca3af; cursor: pointer; font-size: 15px; line-height: 1; }
+  li button:hover { color: #b91c1c; }
+  label.radio { display: flex; gap: 6px; align-items: center; margin: 3px 0; }
+  .row { display: flex; gap: 6px; margin-top: 6px; }
+  input[type=text], input[type=number] { flex: 1; min-width: 0; padding: 4px 6px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+  button.small { padding: 4px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1><img src="icons/32.png" width="18" height="18" alt="">Open Browser <span class="muted" id="version"></span></h1>
+  <div class="status" id="status"><span class="dot"></span><span id="label">Checking...</span></div>
+  <div class="muted" id="hint"></div>
+
+  <h2>Sessions</h2>
+  <ul id="sessions"></ul>
+
+  <h2>Before acting on a new site</h2>
+  <label class="radio"><input type="radio" name="mode" value="ask"> Ask me first</label>
+  <label class="radio"><input type="radio" name="mode" value="allow_all"> Act without asking</label>
+
+  <h2>Always allowed</h2>
+  <ul id="allowed"></ul>
+
+  <h2>Blocked</h2>
+  <ul id="blocked"></ul>
+  <div class="row"><input type="text" id="blockInput" placeholder="example.com"><button class="small" id="blockAdd">Block</button></div>
+
+  <h2>This browser</h2>
+  <div class="row"><input type="text" id="name" placeholder="Name shown to agents"><button class="small" id="nameSave">Save</button></div>
+  <div class="row"><input type="number" id="port" min="1024" max="65535"><button class="small" id="portSave">Set port</button></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
