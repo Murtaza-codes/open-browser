@@ -1,0 +1,22 @@
+{
+  "name": "open-browser-mcp",
+  "version": "0.2.0",
+  "description": "Local MCP server that lets OpenCode control Chrome through the Open Browser extension.",
+  "type": "module",
+  "bin": {
+    "open-browser-mcp": "dist/open-browser-mcp.mjs"
+  },
+  "scripts": {
+    "build": "esbuild src/server.mjs --bundle --platform=node --format=esm --target=node20 --minify --outfile=dist/open-browser-mcp.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "gifenc": "^1.0.3",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
